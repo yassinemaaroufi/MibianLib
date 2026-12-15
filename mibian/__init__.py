@@ -185,16 +185,17 @@ class GK:
 	def _theta(self):
 		'''Returns the option theta: [Call theta, Put theta]'''
 		_b_ = e**-(self.foreignRate * self.daysToExpiration)
+		domestic_discount = e**-(self.domesticRate * self.daysToExpiration)
 		call = -self.underlyingPrice * _b_ * norm.pdf(self._d1_) * \
 				self.volatility / (2 * self.daysToExpiration**0.5) + \
 				self.foreignRate * self.underlyingPrice * _b_ * \
 				norm.cdf(self._d1_) - self.domesticRate * self.strikePrice * \
-				_b_ * norm.cdf(self._d2_)
+				domestic_discount * norm.cdf(self._d2_)
 		put = -self.underlyingPrice * _b_ * norm.pdf(self._d1_) * \
 				self.volatility / (2 * self.daysToExpiration**0.5) - \
 				self.foreignRate * self.underlyingPrice * _b_ * \
 				norm.cdf(-self._d1_) + self.domesticRate * self.strikePrice * \
-				_b_ * norm.cdf(-self._d2_)
+				domestic_discount * norm.cdf(-self._d2_)
 		return [call / 365, put / 365]
 
 	def _rhod(self):
